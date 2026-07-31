@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+
+  <meta name="theme-color" content="#f7f2ed" />
+
+  <meta
+    name="description"
+    content="Valchemy Daily OS — the next beautiful decision."
+  />
+
+  <title>Valchemy Daily OS</title>
+
+  <style>
+    :root {
+      --cream: #f7f2ed;
+      --paper: #fffdf9;
+      --blush: #e7b7b1;
+      --rose: #bb7471;
+      --deep-rose: #8e5250;
+      --sage: #aab6a1;
+      --sage-light: #e8ede4;
+      --gold: #b89a62;
+      --ink: #342f2d;
+      --muted: #746b66;
+      --line: #e8ded7;
+      --shadow: 0 12px 35px rgba(78, 57, 49, 0.09);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--cream);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at top right, #f3deda 0, transparent 32%),
+        linear-gradient(180deg, #faf6f1 0%, var(--cream) 100%);
+      color: var(--ink);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Segoe UI",
+        sans-serif;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app-shell {
+      width: min(100%, 680px);
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding:
+        max(24px, env(safe-area-inset-top))
+        18px
+        calc(108px + env(safe-area-inset-bottom));
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .brand-kicker {
+      margin: 0 0 3px;
+      color: var(--rose);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.85rem, 8vw, 2.7rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 51px;
+      height: 51px;
+      place-items: center;
+      border: 1px solid rgba(184, 154, 98, 0.35);
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.8);
+      box-shadow: var(--shadow);
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      overflow: hidden;
+      position: relative;
+      padding: 27px 24px;
+      border: 1px solid rgba(187, 116, 113, 0.14);
+      border-radius: 30px;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 253, 249, 0.98),
+          rgba(242, 223, 218, 0.93)
+        );
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      top: -26px;
+      right: -7px;
+      color: rgba(184, 154, 98, 0.16);
+      font-family: Georgia, serif;
+      font-size: 8.5rem;
+      transform: rotate(10deg);
+    }
+
+    .date-line {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .greeting {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 9vw, 3.15rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-subtitle {
+      position: relative;
+      z-index: 1;
+      max-width: 360px;
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .section-title {
+      margin: 31px 4px 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.46rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--rose);
+      font-size: 0.69rem;
+      font-weight: 850;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .card {
+      margin-bottom: 14px;
+      padding: 20px;
+      border: 1px solid rgba(94, 70, 61, 0.08);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 249, 0.92);
+      box-shadow: 0 8px 28px rgba(78, 57, 49, 0.06);
+    }
+
+    .card.sage {
+      background: linear-gradient(145deg, #f8faf6, var(--sage-light));
+    }
+
+    .card.blush {
+      background: linear-gradient(145deg, #fffaf8, #f4ddda);
+    }
+
+    .editable-label {
+      margin: 0 0 9px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .editable-input {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
+      line-height: 1.25;
+    }
+
+    .editable-input::placeholder,
+    textarea::placeholder,
+    .set-input::placeholder,
+    .text-input::placeholder {
+      color: #b6aaa3;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-card {
+      min-height: 128px;
+      padding: 18px;
+      border: 1px solid rgba(94, 70, 61, 0.08);
+      border-radius: 22px;
+      background: rgba(255, 253, 249, 0.88);
+      box-shadow: 0 8px 22px rgba(78, 57, 49, 0.05);
+    }
+
+    .mini-icon {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      margin-bottom: 13px;
+      place-items: center;
+      border-radius: 50%;
+      background: #f3e4e0;
+      font-size: 1.05rem;
+    }
+
+    .mini-label {
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .mini-value {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 9px;
+    }
+
+    .check-row {
+      display: flex;
+      min-height: 54px;
+      align-items: center;
+      gap: 13px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.58);
+      transition:
+        transform 0.16s ease,
+        opacity 0.16s ease,
+        background 0.16s ease;
+    }
+
+    .check-row:active {
+      transform: scale(0.987);
+    }
+
+    .check-row.completed {
+      opacity: 0.56;
+      background: var(--sage-light);
+    }
+
+    .check-row.completed .check-text {
+      text-decoration: line-through;
+    }
+
+    .check-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .custom-check {
+      display: grid;
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 1.5px solid #cbbdb4;
+      border-radius: 50%;
+      background: #fff;
+      color: transparent;
+      font-size: 0.8rem;
+      transition: 0.18s ease;
+    }
+
+    .check-input:checked + .custom-check {
+      border-color: var(--sage);
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .check-text {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    .progress-block {
+      margin-top: 16px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eadfd8;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    .soft-button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 17px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    .soft-button.primary {
+      border-color: var(--rose);
+      background: var(--rose);
+      color: white;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .page-heading {
+      margin: 0 0 7px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.18rem;
+      font-weight: 500;
+      letter-spacing: -0.045em;
+    }
+
+    .page-intro {
+      margin: 0 0 23px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .inventory-group {
+      margin-bottom: 18px;
+    }
+
+    .group-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .group-heading h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.22rem;
+      font-weight: 500;
+    }
+
+    .inventory-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .inventory-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .inventory-name {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .tag {
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--sage-light);
+      color: #586452;
+      font-size: 0.67rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .delete-button {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #a89991;
+      font-size: 1rem;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .text-input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      outline: 0;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+    }
+
+    .add-button {
+      flex: 0 0 auto;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 15px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .workout-card {
+      margin-bottom: 14px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      background: rgba(255, 253, 249, 0.94);
+    }
+
+    .exercise-title {
+      margin: 0 0 5px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .exercise-subtitle {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .set-grid {
+      display: grid;
+      grid-template-columns: 42px 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .set-number {
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .set-input {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: 0;
+      background: #fff;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .set-header {
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      outline: 0;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .rating-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .rating-button {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: #b6aaa3;
+      font-size: 1.12rem;
+      transition: 0.17s ease;
+    }
+
+    .rating-button.selected,
+    .rating-button:hover {
+      border-color: var(--gold);
+      background: #f7eedb;
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .quote-card {
+      padding: 24px;
+      border-radius: 26px;
+      background: var(--ink);
+      color: #fffaf6;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-card p {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.42rem;
+      line-height: 1.35;
+    }
+
+    .quote-card small {
+      display: block;
+      margin-top: 13px;
+      color: #d5c6bd;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 50;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding:
+        9px
+        12px
+        calc(9px + env(safe-area-inset-bottom));
+      background: rgba(250, 246, 241, 0.9);
+      border-top: 1px solid rgba(120, 96, 84, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .bottom-nav-inner {
+      display: grid;
+      width: min(100%, 680px);
+      margin: 0 auto;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .nav-button {
+      display: flex;
+      min-height: 62px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      color: #897d76;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .nav-icon {
+      font-size: 1.16rem;
+    }
+
+    .nav-button.active {
+      background: rgba(231, 183, 177, 0.25);
+      color: var(--deep-rose);
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      right: 20px;
+      bottom: calc(102px + env(safe-area-inset-bottom));
+      left: 20px;
+      max-width: 470px;
+      margin: auto;
+      padding: 14px 17px;
+      border-radius: 17px;
+      background: rgba(52, 47, 45, 0.94);
+      color: #fff;
+      text-align: center;
+      font-weight: 750;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: 0.25s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 390px) {
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-card {
+        min-height: 110px;
+      }
+
+      .app-shell {
+        padding-right: 14px;
+        padding-left: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app-shell">
+    <header class="brand-row">
+      <div>
+        <p class="brand-kicker">Daily OS</p>
+        <h1 class="brand-title">Valchemy</h1>
+      </div>
+
+      <div class="brand-mark">V</div>
+    </header>
+
+    <!-- TODAY -->
+    <section class="page active" id="today-page">
+      <div class="hero">
+        <p class="date-line" id="today-date">Today</p>
+        <h2 class="greeting" id="greeting">Good morning, Valerie.</h2>
+        <p class="hero-subtitle">
+          You do not need to solve the whole day. Choose the next beautiful
+          decision.
+        </p>
+      </div>
+
+      <h2 class="section-title">Executive brief</h2>
+
+      <div class="card blush">
+        <p class="editable-label">Today’s theme</p>
+        <input
+          class="editable-input saved-field"
+          id="daily-theme"
+          data-storage="daily-theme"
+          value="Protect the Spark"
+          aria-label="Today's theme"
+        />
+      </div>
+
+      <div class="card sage">
+        <p class="editable-label">Highest-ROI move</p>
+        <input
+          class="editable-input saved-field"
+          id="highest-roi"
+          data-storage="highest-roi"
+          value="Protein, then the biggest frog."
+          aria-label="Highest ROI move"
+        />
+      </div>
+
+      <div class="grid-two">
+        <div class="mini-card">
+          <div class="mini-icon">🐸</div>
+          <p class="mini-label">One frog</p>
+          <input
+            class="mini-value saved-field"
+            data-storage="one-frog"
+            value="Submit self-tapes"
+            aria-label="Today's frog"
+          />
+        </div>
+
+        <div class="mini-card">
+          <div class="mini-icon">✨</div>
+          <p class="mini-label">Delight</p>
+          <input
+            class="mini-value saved-field"
+            data-storage="daily-delight"
+            value="Use the pretty bowl."
+            aria-label="Today's delight"
+          />
+        </div>
+
+        <div class="mini-card">
+          <div class="mini-icon">💪</div>
+          <p class="mini-label">Movement</p>
+          <input
+            class="mini-value saved-field"
+            data-storage="movement-plan"
+            value="Choose after lunch"
+            aria-label="Today's movement"
+          />
+        </div>
+
+        <div class="mini-card">
+          <div class="mini-icon">🍓</div>
+          <p class="mini-label">Sweet finisher</p>
+          <input
+            class="mini-value saved-field"
+            data-storage="sweet-finisher"
+            value="Cheesecake Cloud Bowl"
+            aria-label="Today's sweet finisher"
+          />
+        </div>
+      </div>
+
+      <h2 class="section-title">Today’s rhythm</h2>
+
+      <div class="card">
+        <p class="eyebrow">Morning</p>
+
+        <div class="checklist">
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="morning-electrolytes"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-morning-electrolytes"
+              value="Electrolytes"
+              aria-label="Morning task"
+            />
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="morning-light"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-morning-light"
+              value="Morning light"
+              aria-label="Morning task"
+            />
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="protein-breakfast"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-protein-breakfast"
+              value="Protein breakfast"
+              aria-label="Morning task"
+            />
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="coffee-creatine"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-coffee-creatine"
+              value="Coffee + creatine"
+              aria-label="Morning task"
+            />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">Afternoon</p>
+
+        <div class="checklist">
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="afternoon-lunch"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-afternoon-lunch"
+              value="Beautiful protein-forward lunch"
+              aria-label="Afternoon task"
+            />
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="afternoon-frog"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-afternoon-frog"
+              value="Finish the biggest frog"
+              aria-label="Afternoon task"
+            />
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="afternoon-movement"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-afternoon-movement"
+              value="Joyful movement or intentional recovery"
+              aria-label="Afternoon task"
+            />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">Evening</p>
+
+        <div class="checklist">
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="evening-dinner"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-evening-dinner"
+              value="Dinner"
+              aria-label="Evening task"
+            />
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="evening-sweet"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-evening-sweet"
+              value="Sweet finisher"
+              aria-label="Evening task"
+            />
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="evening-reset"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-evening-reset"
+              value="Kitchen reset"
+              aria-label="Evening task"
+            />
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input daily-check"
+              type="checkbox"
+              data-check="evening-transition"
+            />
+            <span class="custom-check">✓</span>
+            <input
+              class="check-text saved-field"
+              data-storage="label-evening-transition"
+              value="Begin the sleep transition"
+              aria-label="Evening task"
+            />
+          </label>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-labels">
+            <span>Coherence</span>
+            <span id="progress-text">0%</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="soft-button" id="reset-day-button" type="button">
+            Reset checkboxes
+          </button>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <p>
+          “I am not exercising to become someone else. I move because this is
+          what my life looks like now.”
+        </p>
+        <small>Identity over motivation</small>
+      </div>
+    </section>
+
+    <!-- KITCHEN -->
+    <section class="page" id="kitchen-page">
+      <h2 class="page-heading">Kitchen</h2>
+      <p class="page-intro">
+        A living inventory that remembers what you have, what to use first, and
+        what deserves permanent residency.
+      </p>
+
+      <div class="card">
+        <div class="inventory-group">
+          <div class="group-heading">
+            <h3>💪 Protein</h3>
+            <span class="tag">Priority</span>
+          </div>
+
+          <div class="inventory-list" id="protein-list"></div>
+
+          <div class="add-row">
+            <input
+              class="text-input"
+              id="protein-input"
+              placeholder="Add a protein"
+            />
+            <button
+              class="add-button"
+              type="button"
+              data-add-list="protein"
+            >
+              Add
+            </button>
+          </div>
+        </div>
+
+        <div class="inventory-group">
+          <div class="group-heading">
+            <h3>🥬 Produce</h3>
+          </div>
+
+          <div class="inventory-list" id="produce-list"></div>
+
+          <div class="add-row">
+            <input
+              class="text-input"
+              id="produce-input"
+              placeholder="Add produce"
+            />
+            <button
+              class="add-button"
+              type="button"
+              data-add-list="produce"
+            >
+              Add
+            </button>
+          </div>
+        </div>
+
+        <div class="inventory-group">
+          <div class="group-heading">
+            <h3>🧊 Freezer</h3>
+          </div>
+
+          <div class="inventory-list" id="freezer-list"></div>
+
+          <div class="add-row">
+            <input
+              class="text-input"
+              id="freezer-input"
+              placeholder="Add a freezer item"
+            />
+            <button
+              class="add-button"
+              type="button"
+              data-add-list="freezer"
+            >
+              Add
+            </button>
+          </div>
+        </div>
+
+        <div class="inventory-group">
+          <div class="group-heading">
+            <h3>⚠️ Use first</h3>
+            <span class="tag">Future Me</span>
+          </div>
+
+          <div class="inventory-list" id="use-first-list"></div>
+
+          <div class="add-row">
+            <input
+              class="text-input"
+              id="use-first-input"
+              placeholder="Add a use-first item"
+            />
+            <button
+              class="add-button"
+              type="button"
+              data-add-list="use-first"
+            >
+              Add
+            </button>
+          </div>
+        </div>
+
+        <div class="inventory-group">
+          <div class="group-heading">
+            <h3>🛒 Running low</h3>
+          </div>
+
+          <div class="inventory-list" id="running-low-list"></div>
+
+          <div class="add-row">
+            <input
+              class="text-input"
+              id="running-low-input"
+              placeholder="Add a shopping item"
+            />
+            <button
+              class="add-button"
+              type="button"
+              data-add-list="running-low"
+            >
+              Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card blush">
+        <p class="editable-label">Meal highlight</p>
+        <input
+          class="editable-input saved-field"
+          data-storage="meal-highlight"
+          value="Cheesy Burger Gnocchi Skillet"
+          aria-label="Meal highlight"
+        />
+      </div>
+
+      <div class="card sage">
+        <p class="editable-label">Permanent Resident recipe</p>
+        <input
+          class="editable-input saved-field"
+          data-storage="permanent-recipe"
+          value="Strawberry Cheesecake Cloud Bowl"
+          aria-label="Permanent resident recipe"
+        />
+      </div>
+    </section>
+
+    <!-- MOVEMENT -->
+    <section class="page" id="movement-page">
+      <h2 class="page-heading">Movement</h2>
+      <p class="page-intro">
+        Quality reps. Progressive overload. Leave enough energy for tomorrow.
+      </p>
+
+      <div class="card blush">
+        <p class="editable-label">Today’s workout</p>
+        <input
+          class="editable-input saved-field"
+          data-storage="workout-title"
+          value="Upper Body Reset"
+          aria-label="Workout title"
+        />
+
+        <div class="button-row">
+          <button class="soft-button primary" id="save-workout-button" type="button">
+            Save workout
+          </button>
+          <button class="soft-button" id="clear-workout-button" type="button">
+            Clear today
+          </button>
+        </div>
+      </div>
+
+      <div id="workout-list"></div>
+
+      <div class="card sage">
+        <p class="eyebrow">Workout debrief</p>
+
+        <label class="editable-label" for="energy-before">
+          Energy before / 10
+        </label>
+        <input
+          class="text-input saved-field"
+          id="energy-before"
+          data-storage="energy-before"
+          inputmode="decimal"
+          placeholder="Example: 6"
+        />
+
+        <br /><br />
+
+        <label class="editable-label" for="energy-after">
+          Energy after / 10
+        </label>
+        <input
+          class="text-input saved-field"
+          id="energy-after"
+          data-storage="energy-after"
+          inputmode="decimal"
+          placeholder="Example: 8"
+        />
+
+        <br /><br />
+
+        <label class="editable-label" for="workout-win">
+          Biggest win
+        </label>
+        <textarea
+          class="saved-field"
+          id="workout-win"
+          data-storage="workout-win"
+          placeholder="What felt strong, smooth, or satisfying?"
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- EVENING -->
+    <section class="page" id="evening-page">
+      <h2 class="page-heading">Evening</h2>
+      <p class="page-intro">
+        The day does not need another achievement. It needs a beautiful ending.
+      </p>
+
+      <div class="card blush">
+        <p class="editable-label">Did today feel like me?</p>
+
+        <div class="rating-row" id="rating-row">
+          <button class="rating-button" type="button" data-rating="1">★</button>
+          <button class="rating-button" type="button" data-rating="2">★</button>
+          <button class="rating-button" type="button" data-rating="3">★</button>
+          <button class="rating-button" type="button" data-rating="4">★</button>
+          <button class="rating-button" type="button" data-rating="5">★</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="editable-label" for="biggest-win">
+          Biggest win
+        </label>
+        <textarea
+          class="saved-field"
+          id="biggest-win"
+          data-storage="biggest-win"
+          placeholder="What are you proud of?"
+        ></textarea>
+
+        <br />
+
+        <label class="editable-label" for="beautiful-moment">
+          Most beautiful moment
+        </label>
+        <textarea
+          class="saved-field"
+          id="beautiful-moment"
+          data-storage="beautiful-moment"
+          placeholder="What made the day feel rich, playful, or alive?"
+        ></textarea>
+
+        <br />
+
+        <label class="editable-label" for="tomorrow-frog">
+          Tomorrow’s frog
+        </label>
+        <textarea
+          class="saved-field"
+          id="tomorrow-frog"
+          data-storage="tomorrow-frog"
+          placeholder="The one thing that will create the most relief."
+        ></textarea>
+      </div>
+
+      <div class="card sage">
+        <p class="eyebrow">Sleep transition</p>
+
+        <div class="checklist">
+          <label class="check-row">
+            <input
+              class="check-input evening-check"
+              type="checkbox"
+              data-evening-check="wash-face"
+            />
+            <span class="custom-check">✓</span>
+            <span class="check-text">Wash face before exhaustion</span>
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input evening-check"
+              type="checkbox"
+              data-evening-check="brush-teeth"
+            />
+            <span class="custom-check">✓</span>
+            <span class="check-text">Brush teeth</span>
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input evening-check"
+              type="checkbox"
+              data-evening-check="magnesium"
+            />
+            <span class="custom-check">✓</span>
+            <span class="check-text">Magnesium</span>
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input evening-check"
+              type="checkbox"
+              data-evening-check="nodpod"
+            />
+            <span class="custom-check">✓</span>
+            <span class="check-text">NodPod</span>
+          </label>
+
+          <label class="check-row">
+            <input
+              class="check-input evening-check"
+              type="checkbox"
+              data-evening-check="phone-down"
+            />
+            <span class="custom-check">✓</span>
+            <span class="check-text">Let the phone rest too</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <p>
+          “Self-care is not another task. It is the way the day feels when life
+          has been thoughtfully designed.”
+        </p>
+        <small>Reduce friction. Increase delight.</small>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <div class="bottom-nav-inner">
+      <button class="nav-button active" data-page="today" type="button">
+        <span class="nav-icon">✦</span>
+        <span>Today</span>
+      </button>
+
+      <button class="nav-button" data-page="kitchen" type="button">
+        <span class="nav-icon">🍓</span>
+        <span>Kitchen</span>
+      </button>
+
+      <button class="nav-button" data-page="movement" type="button">
+        <span class="nav-icon">💪</span>
+        <span>Movement</span>
+      </button>
+
+      <button class="nav-button" data-page="evening" type="button">
+        <span class="nav-icon">☾</span>
+        <span>Evening</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    Saved beautifully.
+  </div>
+
+  <script>
+    "use strict";
+
+    const STORAGE_PREFIX = "valchemy-v01-";
+
+    const defaultInventory = {
+      protein: [
+        "Kirkland Plain Greek Yogurt",
+        "Lactaid Low-Fat Cottage Cheese",
+        "96/4 Ground Beef",
+        "Liquid Egg Whites",
+        "Raw Shrimp"
+      ],
+      produce: [
+        "Green Onions",
+        "Fresh Garlic"
+      ],
+      freezer: [
+        "Triple Berry Blend",
+        "Unsweetened Pineapple",
+        "Petite Peas",
+        "Cauliflower Gnocchi",
+        "Shredded Hash Browns"
+      ],
+      "use-first": [
+        "Opened ground beef"
+      ],
+      "running-low": [
+        "Mini cucumbers",
+        "Baby carrots",
+        "Hash browns"
+      ]
+    };
+
+    const workoutExercises = [
+      {
+        id: "lat-pulldown",
+        name: "Lat Pulldown",
+        target: "3 sets · 8–12 reps"
+      },
+      {
+        id: "seated-row",
+        name: "Seated Row",
+        target: "3 sets · 10–12 reps"
+      },
+      {
+        id: "chest-press",
+        name: "Chest Press",
+        target: "3 sets · 8–12 reps"
+      },
+      {
+        id: "shoulder-press",
+        name: "Shoulder Press",
+        target: "3 sets · 8–12 reps"
+      },
+      {
+        id: "lateral-raise",
+        name: "Lateral Raise",
+        target: "3 sets · 10–15 reps"
+      },
+      {
+        id: "face-pull",
+        name: "Face Pull or Reverse Fly",
+        target: "3 sets · 12–15 reps"
+      },
+      {
+        id: "biceps",
+        name: "Biceps Curl",
+        target: "3 sets · 10–15 reps"
+      },
+      {
+        id: "triceps",
+        name: "Triceps Pushdown",
+        target: "3 sets · 10–15 reps"
+      }
+    ];
+
+    function storageKey(key) {
+      return STORAGE_PREFIX + key;
+    }
+
+    function getSaved(key, fallback = "") {
+      const saved = localStorage.getItem(storageKey(key));
+      return saved === null ? fallback : saved;
+    }
+
+    function saveValue(key, value) {
+      localStorage.setItem(storageKey(key), value);
+    }
+
+    function showToast(message = "Saved beautifully.") {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+
+      window.clearTimeout(showToast.timeout);
+
+      showToast.timeout = window.setTimeout(() => {
+        toast.classList.remove("visible");
+      }, 1800);
+    }
+
+    function setDateAndGreeting() {
+      const now = new Date();
+
+      document.getElementById("today-date").textContent =
+        new Intl.DateTimeFormat("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric"
+        }).format(now);
+
+      const hour = now.getHours();
+      let greeting = "Good evening";
+
+      if (hour < 12) {
+        greeting = "Good morning";
+      } else if (hour < 17) {
+        greeting = "Good afternoon";
+      }
+
+      document.getElementById("greeting").textContent =
+        greeting + ", Valerie.";
+    }
+
+    function initializeSavedFields() {
+      document.querySelectorAll(".saved-field").forEach((field) => {
+        const key = field.dataset.storage;
+
+        if (!key) {
+          return;
+        }
+
+        field.value = getSaved(key, field.value);
+
+        field.addEventListener("input", () => {
+          saveValue(key, field.value);
+        });
+
+        field.addEventListener("change", () => {
+          saveValue(key, field.value);
+          showToast();
+        });
+      });
+    }
+
+    function updateCheckRow(input) {
+      const row = input.closest(".check-row");
+
+      if (row) {
+        row.classList.toggle("completed", input.checked);
+      }
+    }
+
+    function initializeChecks(selector, dataAttribute, storageGroup) {
+      document.querySelectorAll(selector).forEach((input) => {
+        const id = input.dataset[dataAttribute];
+
+        input.checked =
+          getSaved(`${storageGroup}-${id}`, "false") === "true";
+
+        updateCheckRow(input);
+
+        input.addEventListener("change", () => {
+          saveValue(`${storageGroup}-${id}`, String(input.checked));
+          updateCheckRow(input);
+
+          if (storageGroup === "daily") {
+            updateProgress();
+          }
+        });
+      });
+    }
+
+    function updateProgress() {
+      const checks = Array.from(
+        document.querySelectorAll(".daily-check")
+      );
+
+      const completed = checks.filter((item) => item.checked).length;
+
+      const percent = checks.length
+        ? Math.round((completed / checks.length) * 100)
+        : 0;
+
+      document.getElementById("progress-text").textContent =
+        `${percent}%`;
+
+      document.getElementById("progress-fill").style.width =
+        `${percent}%`;
+    }
+
+    function initializeNavigation() {
+      const navButtons = document.querySelectorAll(".nav-button");
+      const pages = document.querySelectorAll(".page");
+
+      navButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const pageName = button.dataset.page;
+
+          navButtons.forEach((item) => {
+            item.classList.toggle("active", item === button);
+          });
+
+          pages.forEach((page) => {
+            page.classList.toggle(
+              "active",
+              page.id === `${pageName}-page`
+            );
+          });
+
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+          });
+        });
+      });
+    }
+
+    function getInventory(listName) {
+      const fallback = defaultInventory[listName] || [];
+
+      try {
+        const parsed = JSON.parse(
+          getSaved(`inventory-${listName}`, JSON.stringify(fallback))
+        );
+
+        return Array.isArray(parsed) ? parsed : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveInventory(listName, items) {
+      saveValue(`inventory-${listName}`, JSON.stringify(items));
+    }
+
+    function renderInventory(listName) {
+      const listElement = document.getElementById(`${listName}-list`);
+
+      if (!listElement) {
+        return;
+      }
+
+      const items = getInventory(listName);
+      listElement.innerHTML = "";
+
+      items.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "inventory-item";
+
+        const input = document.createElement("input");
+        input.className = "inventory-name";
+        input.value = item;
+        input.setAttribute("aria-label", `${listName} inventory item`);
+
+        input.addEventListener("change", () => {
+          const updated = getInventory(listName);
+          updated[index] = input.value.trim() || "Untitled item";
+          saveInventory(listName, updated);
+          renderInventory(listName);
+          showToast("Inventory updated.");
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.type = "button";
+        deleteButton.textContent = "×";
+        deleteButton.setAttribute("aria-label", `Delete ${item}`);
+
+        deleteButton.addEventListener("click", () => {
+          const updated = getInventory(listName);
+          updated.splice(index, 1);
+          saveInventory(listName, updated);
+          renderInventory(listName);
+          showToast("Item removed.");
+        });
+
+        row.append(input, deleteButton);
+        listElement.append(row);
+      });
+    }
+
+    function initializeInventory() {
+      const lists = [
+        "protein",
+        "produce",
+        "freezer",
+        "use-first",
+        "running-low"
+      ];
+
+      lists.forEach(renderInventory);
+
+      document.querySelectorAll("[data-add-list]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const listName = button.dataset.addList;
+          const input = document.getElementById(`${listName}-input`);
+          const value = input.value.trim();
+
+          if (!value) {
+            showToast("Type an item first.");
+            input.focus();
+            return;
+          }
+
+          const items = getInventory(listName);
+          items.push(value);
+          saveInventory(listName, items);
+          input.value = "";
+          renderInventory(listName);
+          showToast("Added to the Vault.");
+        });
+      });
+    }
+
+    function workoutFieldKey(exerciseId, setNumber, type) {
+      return `workout-${exerciseId}-${setNumber}-${type}`;
+    }
+
+    function renderWorkout() {
+      const workoutList = document.getElementById("workout-list");
+      workoutList.innerHTML = "";
+
+      workoutExercises.forEach((exercise) => {
+        const card = document.createElement("article");
+        card.className = "workout-card";
+
+        const title = document.createElement("h3");
+        title.className = "exercise-title";
+        title.textContent = exercise.name;
+
+        const subtitle = document.createElement("p");
+        subtitle.className = "exercise-subtitle";
+        subtitle.textContent = exercise.target;
+
+        const header = document.createElement("div");
+        header.className = "set-grid";
+        header.innerHTML = `
+          <span></span>
+          <span class="set-header">Weight</span>
+          <span class="set-header">Reps</span>
+        `;
+
+        card.append(title, subtitle, header);
+
+        for (let set = 1; set <= 3; set += 1) {
+          const row = document.createElement("div");
+          row.className = "set-grid";
+
+          const label = document.createElement("span");
+          label.className = "set-number";
+          label.textContent = `Set ${set}`;
+
+          const weight = document.createElement("input");
+          weight.className = "set-input";
+          weight.inputMode = "decimal";
+          weight.placeholder = "lbs";
+          weight.value = getSaved(
+            workoutFieldKey(exercise.id, set, "weight"),
+            ""
+          );
+
+          weight.addEventListener("input", () => {
+            saveValue(
+              workoutFieldKey(exercise.id, set, "weight"),
+              weight.value
+            );
+          });
+
+          const reps = document.createElement("input");
+          reps.className = "set-input";
+          reps.inputMode = "numeric";
+          reps.placeholder = "reps";
+          reps.value = getSaved(
+            workoutFieldKey(exercise.id, set, "reps"),
+            ""
+          );
+
+          reps.addEventListener("input", () => {
+            saveValue(
+              workoutFieldKey(exercise.id, set, "reps"),
+              reps.value
+            );
+          });
+
+          row.append(label, weight, reps);
+          card.append(row);
+        }
+
+        workoutList.append(card);
+      });
+    }
+
+    function clearWorkout() {
+      const shouldClear = window.confirm(
+        "Clear today’s set weights and reps?"
+      );
+
+      if (!shouldClear) {
+        return;
+      }
+
+      workoutExercises.forEach((exercise) => {
+        for (let set = 1; set <= 3; set += 1) {
+          localStorage.removeItem(
+            storageKey(workoutFieldKey(exercise.id, set, "weight"))
+          );
+
+          localStorage.removeItem(
+            storageKey(workoutFieldKey(exercise.id, set, "reps"))
+          );
+        }
+      });
+
+      renderWorkout();
+      showToast("Workout cleared.");
+    }
+
+    function initializeWorkout() {
+      renderWorkout();
+
+      document
+        .getElementById("save-workout-button")
+        .addEventListener("click", () => {
+          showToast("Workout saved.");
+        });
+
+      document
+        .getElementById("clear-workout-button")
+        .addEventListener("click", clearWorkout);
+    }
+
+    function initializeRating() {
+      const buttons = document.querySelectorAll(".rating-button");
+      let currentRating = Number(getSaved("day-rating", "0"));
+
+      function paintRating() {
+        buttons.forEach((button) => {
+          button.classList.toggle(
+            "selected",
+            Number(button.dataset.rating) <= currentRating
+          );
+        });
+      }
+
+      paintRating();
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          currentRating = Number(button.dataset.rating);
+          saveValue("day-rating", String(currentRating));
+          paintRating();
+          showToast("Today’s feeling saved.");
+        });
+      });
+    }
+
+    function resetDailyChecks() {
+      const shouldReset = window.confirm(
+        "Reset today’s checklist for a fresh day?"
+      );
+
+      if (!shouldReset) {
+        return;
+      }
+
+      document.querySelectorAll(".daily-check").forEach((input) => {
+        const id = input.dataset.check;
+        input.checked = false;
+        saveValue(`daily-${id}`, "false");
+        updateCheckRow(input);
+      });
+
+      updateProgress();
+      showToast("Fresh day. Clean slate.");
+    }
+
+    function initializeResetButton() {
+      document
+        .getElementById("reset-day-button")
+        .addEventListener("click", resetDailyChecks);
+    }
+
+    function startApp() {
+      setDateAndGreeting();
+      initializeSavedFields();
+      initializeNavigation();
+
+      initializeChecks(
+        ".daily-check",
+        "check",
+        "daily"
+      );
+
+      initializeChecks(
+        ".evening-check",
+        "eveningCheck",
+        "evening"
+      );
+
+      updateProgress();
+      initializeInventory();
+      initializeWorkout();
+      initializeRating();
+      initializeResetButton();
+    }
+
+    startApp();
+  </script>
+</body>
+</html>
